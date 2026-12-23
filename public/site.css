@@ -1,6 +1,7 @@
 /* Changes on top of The Monospace Web: one ink, and the island map. */
-@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-italic.woff2) format("woff2"); font-weight: 100 800; font-style: italic; font-display: swap; }
+/* The fonts are WOFF2 files named .woff: the Amplify rewrite rule sends unknown extensions, .woff2 included, to index.html. */
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-normal.woff) format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-italic.woff) format("woff2"); font-weight: 100 800; font-style: italic; font-display: swap; }
 
 :root {
   color-scheme: light dark;
