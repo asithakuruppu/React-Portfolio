@@ -1,60 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="theme-color" content="#000000">
-  <!--
-      manifest.json provides metadata used when your web app is added to the
-      homescreen on Android. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-  <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
-  <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shamil Asitha Kuruppu</title>
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/default.css">
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/layout.css">
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/media-queries.css">
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/magnific-popup.css">
-
-  <script src="%PUBLIC_URL%/js/modernizr.js"></script>
-  <title>Sample resume</title>
+  <meta name="description" content="Shamil Asitha Kuruppu: software and data engineer, maker of Sri Lanka Facts, founder of Atelier Optimatix.">
+  <meta property="og:title" content="Shamil Asitha Kuruppu">
+  <meta property="og:description" content="Maker of Sri Lanka Facts, founder of Atelier Optimatix.">
+  <meta property="og:url" content="https://www.kuruppu.xyz/">
+  <link rel="canonical" href="https://www.kuruppu.xyz/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/jetbrains-mono-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/reset.css">
+  <link rel="stylesheet" href="vendor/monospace-web.css">
+  <link rel="stylesheet" href="site.css">
 </head>
-
 <body>
-  <noscript>
-    You need to enable JavaScript to run this app.
-  </noscript>
-  <div id="root"></div>
-  <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+<header>
+<table class="header" role="presentation">
+  <tr>
+    <td rowspan="2" class="width-auto">
+      <h1>Shamil Asitha Kuruppu</h1>
+      <span>Software and data engineer</span>
+    </td>
+    <th class="width-min">Code</th>
+    <td class="width-min"><a href="https://github.com/asithakuruppu">GitHub</a></td>
+  </tr>
+  <tr>
+    <th>Contact</th>
+    <td><a href="https://www.linkedin.com/in/kuruppu/">LinkedIn</a></td>
+  </tr>
+</table>
+</header>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+<main>
+<p>I run a small software studio, <a href="https://atelieroptimatix.com">Atelier Optimatix</a>. Outside it, I am building <a href="https://srilankafacts-site.srilankafacts.workers.dev/">Sri Lanka Facts</a>, an atlas of my country made from its public data. This page is mostly about that.</p>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+<h2 id="sri-lanka-facts">Sri Lanka Facts</h2>
+<p>Every place in Sri Lanka, every number about it, with its source. The map below is a small piece of it. Each district is filled with its own name, and the heavier the letters, the higher the number.</p>
 
-  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-  <script>window.jQuery || document.write('<script src="js/jquery-1.10.2.min.js"><\/script>')</script>
-  <script type="text/javascript" src="js/jquery-migrate-1.2.1.min.js"></script>
-  <script src="js/jquery.flexslider.js"></script>
-  <script src="js/waypoints.js"></script>
-  <script src="js/jquery.fittext.js"></script>
-  <script src="js/magnific-popup.js"></script>
-  <script src="js/init.js"></script>
+<div class="island">
+  <pre id="map" role="img" aria-label="Map of Sri Lanka drawn in letters. The same figures are in the table beside it; choose a district from the list."></pre>
+  <div class="panel">
+    <fieldset>
+      <legend>Letter weight shows</legend>
+      <label><input type="radio" name="layer" checked> People per km²</label>
+      <label><input type="radio" name="layer"> Homes cooking on firewood</label>
+      <label><input type="radio" name="layer"> Homes on piped water</label>
+      <label><input type="radio" name="layer"> People aged 60 or over</label>
+    </fieldset>
+    <p class="scale" aria-hidden="true"><span id="low" style="font-weight:100"></span><span id="high" style="font-weight:800"></span></p>
+    <p class="key quiet">Lowest and highest division. Eight weights, equal groups.</p>
+    <div class="pick"><select id="district" aria-label="District"></select></div>
+    <table id="numbers">
+      <thead><tr><th></th><th scope="col">Here</th><th scope="col">Island</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="people" aria-live="polite"></p>
+    <p><a id="place" href="https://srilankafacts-site.srilankafacts.workers.dev/">Sri Lanka Facts</a></p>
+  </div>
+</div>
 
+<noscript><p>The map needs JavaScript. The full atlas is linked above.</p></noscript>
+
+<p class="quiet">Census of Population and Housing 2024, Department of Census and Statistics, Sri Lanka; provisional, non-commercial use only. Piped water is the National Water Supply and Drainage Board supply. Letters are weighted by divisional secretariat.</p>
+
+<p>The full atlas goes down to the Grama Niladhari division, the smallest administrative unit. There are about 14,000 of them.</p>
+
+<table class="things">
+  <tr><td><a href="https://srilankafacts-site.srilankafacts.workers.dev/?view=map">Atlas</a></td><td class="width-auto">The whole census on one map. Start here.</td></tr>
+  <tr><td><a href="https://srilankafacts-site.srilankafacts.workers.dev/elections">Elections</a></td><td>How each area voted in the 2024 presidential election.</td></tr>
+  <tr><td><a href="https://srilankafacts-site.srilankafacts.workers.dev/travel">Travel time</a></td><td>How far apart places really are.</td></tr>
+  <tr><td><a href="https://srilankafacts-site.srilankafacts.workers.dev/query">Query</a></td><td>Ask the data directly in SQL, in the browser.</td></tr>
+  <tr><td><a href="https://srilankafacts-site.srilankafacts.workers.dev/data">Data</a></td><td>Downloads and an API.</td></tr>
+  <tr><td><a href="https://github.com/asithakuruppu/srilankafacts">Source</a></td><td>The pipeline, the website, and a log of every decision.</td></tr>
+</table>
+
+<h2 id="also">Other things I have made</h2>
+<table class="things">
+  <tr><td><a href="https://asithakuruppu.github.io/xmas-projection/">Christmas wall</a></td><td class="width-auto">A projector show fitted to the windows and pillar of a real wall. Snow settles on the frames, garlands follow the arches, and the pillar turns into a candy cane. Click to start; move the mouse to disturb the snow. <a href="https://github.com/asithakuruppu/xmas-projection">Source</a></td></tr>
+  <tr><td><a href="https://github.com/asithakuruppu/GAsimple">GAsimple</a></td><td>A small genetic algorithm written from scratch in C++, 2019.</td></tr>
+</table>
+
+<h2 id="work">The day job</h2>
+<p><a href="https://atelieroptimatix.com">Atelier Optimatix</a> makes software for schools, restaurants and factories: EduConnect for school communication and safety, Simmering ERP for restaurants, and Deus Automata for industrial automation.</p>
+
+<h2 id="before">Before that</h2>
+<table class="things">
+  <tr><td>To 2023</td><td class="width-auto">Research Engineer, Singapore Management University</td></tr>
+  <tr><td>2023</td><td>M.Sc. Big Data Analytics, Robert Gordon University</td></tr>
+  <tr><td>To 2022</td><td>Senior Software Engineer, Mobitel</td></tr>
+  <tr><td>To 2018</td><td>Software Engineer, Thinkcube Systems / Emageia</td></tr>
+  <tr><td>2017</td><td>B.Sc. Computer Science, University of Colombo School of Computing</td></tr>
+</table>
+</main>
+
+<hr>
+<footer>
+<p class="quiet">Built on <a href="https://github.com/owickstrom/the-monospace-web">The Monospace Web</a> by Oskar Wickström. Set in JetBrains Mono.</p>
+</footer>
+<script src="map-data.js"></script>
+<script src="island.js"></script>
 </body>
-
 </html>

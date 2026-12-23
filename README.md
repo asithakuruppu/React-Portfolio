@@ -1,15 +1,10 @@
+# kuruppu.xyz
 
+Personal site of Shamil Asitha Kuruppu. Plain HTML, CSS and JavaScript; no build step.
 
+- `public/` is the site. AWS Amplify serves it as is when `master` is pushed (`amplify.yml`).
+- `public/map-data.js` is generated from a public [Sri Lanka Facts](https://github.com/asithakuruppu/srilankafacts) release by `tools/build_map.py`; the command is at the top of that file.
+- Preview: `python3 -m http.server 4173 --directory public`
 
-A simple SPA Portfolio template for developer/designers built with React. Use it to showcase your work, testimonials and other information to clients.
-
-## Preview
-<!-- ![Preview](https://image.ibb.co/e5uBf0/Capture.png) -->
-
-## How to use
-1. Clone/Download the repo.
-2. Run  ``` npm install ```.
-3. Change the values in ```src/resumeData.js``` to suit your use-case.
-4. Run ```npm start``` to spin the up the local dev server port 3000.(http://localhost:3000).
-5. Make required changes in ```src/resumeData.js``` to suit your needs.
-
+Built on [The Monospace Web](https://github.com/owickstrom/the-monospace-web) by Oskar Wickström (MIT, `public/vendor/`). JetBrains Mono is under the SIL Open Font License (`public/fonts/OFL.txt`).
+Census figures: Department of Census and Statistics, Sri Lanka, Census of Population and Housing 2024 (provisional), non-commercial use only.
